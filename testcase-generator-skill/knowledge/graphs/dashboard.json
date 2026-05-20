@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "graph_id": "dashboard",
+  "name": "看板知识图谱",
+  "domain": "工具",
+  "product": "看板",
+  "description": "工具域下看板产品的测试设计知识图谱。",
+  "nodes": [
+    {
+      "id": "domain_tools",
+      "type": "Domain",
+      "name": "工具",
+      "description": "内部工具、工作台、看板、PPM 等工具类系统的测试知识域。",
+      "status": "verified",
+      "confidence": 0.9
+    },
+    {
+      "id": "product_dashboard",
+      "type": "Product",
+      "name": "看板",
+      "domain": "工具",
+      "description": "工具域下的看板类产品或页面集合。",
+      "status": "draft",
+      "confidence": 0.7
+    },
+    {
+      "id": "module_operation_dashboard",
+      "type": "Module",
+      "name": "运营看板",
+      "product": "看板",
+      "description": "看板产品下的运营数据和监控信息展示模块。",
+      "status": "draft",
+      "confidence": 0.7
+    },
+    {
+      "id": "module_white_box_monitoring",
+      "type": "Module",
+      "name": "白盒监视",
+      "product": "看板",
+      "description": "运营看板下的白盒监视模块。",
+      "status": "draft",
+      "confidence": 0.7
+    },
+    {
+      "id": "feature_white_box_filter",
+      "type": "Feature",
+      "name": "筛选",
+      "module": "白盒监视",
+      "description": "白盒监视页面中的筛选功能，包含提交人、语言等筛选项。",
+      "design_guide": "knowledge/design-guides/dashboard-filter.yaml",
+      "status": "draft",
+      "confidence": 0.8
+    },
+    {
+      "id": "testpoint_dashboard_filter_submitter",
+      "type": "TestPoint",
+      "title": "按提交人筛选白盒监视数据",
+      "feature": "筛选",
+      "priority": "P1",
+      "source": "运营看板.txt",
+      "status": "draft",
+      "confidence": 0.8
+    },
+    {
+      "id": "testpoint_dashboard_filter_language",
+      "type": "TestPoint",
+      "title": "按语言筛选白盒监视数据",
+      "feature": "筛选",
+      "priority": "P1",
+      "source": "运营看板.txt",
+      "status": "draft",
+      "confidence": 0.8
+    },
+    {
+      "id": "scenario_filter_normal",
+      "type": "ScenarioPattern",
+      "title": "正常筛选",
+      "applicable_features": ["筛选"],
+      "description": "输入或选择有效筛选条件后点击确定，列表结果与筛选条件一致。",
+      "status": "draft",
+      "confidence": 0.8
+    },
+    {
+      "id": "scenario_filter_combination",
+      "type": "ScenarioPattern",
+      "title": "组合筛选",
+      "applicable_features": ["筛选"],
+      "description": "同时设置多个筛选条件，验证结果满足所有条件。",
+      "status": "draft",
+      "confidence": 0.8
+    },
+    {
+      "id": "scenario_filter_reset",
+      "type": "ScenarioPattern",
+      "title": "重置筛选",
+      "applicable_features": ["筛选"],
+      "description": "设置筛选条件后点击重置，验证筛选条件被清空且旧条件不残留。",
+      "status": "draft",
+      "confidence": 0.8
+    },
+    {
+      "id": "scenario_filter_cancel",
+      "type": "ScenarioPattern",
+      "title": "取消筛选修改",
+      "applicable_features": ["筛选"],
+      "description": "修改筛选条件后点击取消，验证本次修改不生效。",
+      "status": "draft",
+      "confidence": 0.8
+    },
+    {
+      "id": "scenario_filter_condition_residue_regression",
+      "type": "ScenarioPattern",
+      "title": "筛选条件残留回归",
+      "applicable_features": ["筛选"],
+      "description": "切换、取消或重置筛选条件后，验证旧筛选条件不再影响查询结果。",
+      "status": "draft",
+      "confidence": 0.8
+    },
+    {
+      "id": "strategy_filter_core_coverage",
+      "type": "CoverageStrategy",
+      "title": "筛选类功能核心覆盖策略",
+      "applicable_features": ["筛选"],
+      "dimensions": ["正常流程", "异常流程", "空值或无结果", "边界值", "组合筛选", "重置", "取消", "回归"],
+      "description": "筛选类功能生成用例时，应至少考虑条件生效、条件展示、结果一致性、取消/重置行为和条件残留。",
+      "status": "draft",
+      "confidence": 0.8
+    },
+    {
+      "id": "risk_dashboard_filter_condition_residue",
+      "type": "Risk",
+      "title": "筛选条件残留导致结果错误",
+      "description": "切换、取消或重置筛选条件后，旧条件可能仍参与查询，导致展示结果与筛选条件不一致。",
+      "severity": "medium",
+      "applicable_features": ["筛选"],
+      "status": "draft",
+      "confidence": 0.7
+    },
+    {
+      "id": "case_ref_dashboard_filter_submitter_normal",
+      "type": "TestCaseRef",
+      "title": "提交人筛选正常流程代表用例",
+      "feature": "筛选",
+      "case_type": "normal",
+      "covered_patterns": ["正常筛选"],
+      "source_file": "运营看板-测试用例.md",
+      "status": "draft",
+      "confidence": 0.7
+    },
+    {
+      "id": "case_ref_dashboard_filter_reset",
+      "type": "TestCaseRef",
+      "title": "筛选重置代表用例",
+      "feature": "筛选",
+      "case_type": "regression",
+      "covered_patterns": ["重置筛选", "筛选条件残留回归"],
+      "source_file": "运营看板-测试用例.md",
+      "status": "draft",
+      "confidence": 0.7
+    }
+  ],
+  "edges": [
+    { "from": "domain_tools", "relation": "contains", "to": "product_dashboard" },
+    { "from": "product_dashboard", "relation": "contains", "to": "module_operation_dashboard" },
+    { "from": "module_operation_dashboard", "relation": "contains", "to": "module_white_box_monitoring" },
+    { "from": "module_white_box_monitoring", "relation": "contains", "to": "feature_white_box_filter" },
+    { "from": "feature_white_box_filter", "relation": "contains", "to": "testpoint_dashboard_filter_submitter" },
+    { "from": "feature_white_box_filter", "relation": "contains", "to": "testpoint_dashboard_filter_language" },
+    { "from": "feature_white_box_filter", "relation": "contains", "to": "scenario_filter_normal" },
+    { "from": "feature_white_box_filter", "relation": "contains", "to": "scenario_filter_combination" },
+    { "from": "feature_white_box_filter", "relation": "contains", "to": "scenario_filter_reset" },
+    { "from": "feature_white_box_filter", "relation": "contains", "to": "scenario_filter_cancel" },
+    { "from": "feature_white_box_filter", "relation": "contains", "to": "scenario_filter_condition_residue_regression" },
+    { "from": "feature_white_box_filter", "relation": "contains", "to": "strategy_filter_core_coverage" },
+    { "from": "risk_dashboard_filter_condition_residue", "relation": "related_to", "to": "feature_white_box_filter" },
+    { "from": "case_ref_dashboard_filter_submitter_normal", "relation": "covers", "to": "scenario_filter_normal" },
+    { "from": "case_ref_dashboard_filter_reset", "relation": "covers", "to": "scenario_filter_reset" },
+    { "from": "case_ref_dashboard_filter_reset", "relation": "covers", "to": "scenario_filter_condition_residue_regression" }
+  ]
+}

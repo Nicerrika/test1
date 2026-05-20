@@ -1,0 +1,62 @@
+version: 1
+description: 图谱路由索引。Skill 根据用户输入的测试点关键词，先定位到对应工具/产品图谱，再读取具体图谱文件。
+
+default_domain: 工具
+
+graphs:
+  - graph_id: dashboard
+    name: 看板知识图谱
+    file: knowledge/graphs/dashboard.json
+    domain: 工具
+    product: 看板
+    status: active
+    confidence: 0.8
+    keywords:
+      - 看板
+      - 运营看板
+      - 白盒监视
+      - 筛选
+      - 提交人
+      - 语言
+    known_paths:
+      - 工具 -> 看板
+      - 工具 -> 看板 -> 运营看板
+      - 工具 -> 看板 -> 运营看板 -> 白盒监视
+      - 工具 -> 看板 -> 运营看板 -> 白盒监视 -> 筛选
+
+  - graph_id: ppm
+    name: PPM 知识图谱
+    file: knowledge/graphs/ppm.json
+    domain: 工具
+    product: PPM
+    status: placeholder
+    confidence: 0.5
+    keywords:
+      - PPM
+    known_paths:
+      - 工具 -> PPM
+
+routing_policy:
+  - 优先匹配用户输入中显式出现的产品名或工具名。
+  - 如果没有产品名，匹配模块名、功能名和测试点关键词。
+  - 如果多个图谱命中，选择关键词命中最多且路径最具体的图谱。
+  - 如果置信度低或多个候选相近，必须弹窗让用户选择图谱。
+  - 如果没有合适图谱，生成新工具/产品图谱草案，展示将创建的图谱文件、路由关键词和初始路径。
+  - 用户同意后，自动创建新的 graphs/<graph_id>.json，并把路由信息追加到本索引。
+  - 用户不同意时，只生成测试用例，不更新知识图谱。
+
+new_graph_creation_policy:
+  requires_user_confirmation: true
+  default_domain: 工具
+  graph_file_pattern: knowledge/graphs/<graph_id>.json
+  graph_id_naming: 使用产品或工具名称的英文、拼音或稳定短横线命名，例如 quality-platform、dashboard、ppm。
+  initial_nodes:
+    - Domain
+    - Product
+    - Module
+    - Feature
+    - TestPoint
+  update_targets_after_confirmation:
+    - knowledge/graph-index.yaml
+    - knowledge/graph.json
+    - knowledge/graphs/<graph_id>.json

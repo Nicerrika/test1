@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "graph_id": "ppm",
+  "name": "PPM 知识图谱",
+  "domain": "工具",
+  "product": "PPM",
+  "description": "占位图谱。首次出现 PPM 相关测试点时，在用户确认后再沉淀具体模块、功能和测试设计资产。",
+  "nodes": [
+    {
+      "id": "domain_tools",
+      "type": "Domain",
+      "name": "工具",
+      "description": "内部工具、工作台、看板、PPM 等工具类系统的测试知识域。",
+      "status": "verified",
+      "confidence": 0.9
+    },
+    {
+      "id": "product_ppm",
+      "type": "Product",
+      "name": "PPM",
+      "domain": "工具",
+      "description": "工具域下的 PPM 产品。",
+      "status": "draft",
+      "confidence": 0.5
+    }
+  ],
+  "edges": [
+    { "from": "domain_tools", "relation": "contains", "to": "product_ppm" }
+  ]
+}

@@ -1,0 +1,121 @@
+version: 1
+status: merged
+source: 运营看板.txt
+generated_output: 运营看板-测试用例.md
+description: 这份知识图谱更新草案已由用户确认，并已合并到正式知识库。运营看板相关知识已挂到“工具 -> 看板”分支下。
+merged_into:
+  - testcase-generator-skill/knowledge/graphs/dashboard.json
+
+target_path:
+  domain: 工具
+  product: 看板
+  module: 运营看板
+  sub_module: 白盒监视
+  feature: 筛选
+
+will_update_files:
+  - testcase-generator-skill/knowledge/graphs/dashboard.json
+
+will_not_overwrite_existing_knowledge: true
+
+proposed_nodes:
+  - id: module_operation_dashboard
+    type: Module
+    name: 运营看板
+    product: 看板
+    description: 看板产品下的运营数据和监控信息展示模块。
+    status: draft
+    confidence: 0.7
+
+  - id: module_white_box_monitoring
+    type: Module
+    name: 白盒监视
+    product: 看板
+    description: 运营看板下的白盒监视模块。
+    status: draft
+    confidence: 0.7
+
+  - id: feature_white_box_filter
+    type: Feature
+    name: 筛选
+    module: 白盒监视
+    description: 白盒监视页面中的筛选功能，包含提交人和语言筛选项。
+    status: draft
+    confidence: 0.8
+
+  - id: testpoint_dashboard_filter_submitter
+    type: TestPoint
+    title: 按提交人筛选白盒监视数据
+    feature: 筛选
+    priority: P1
+    source: 运营看板.txt
+    status: draft
+    confidence: 0.8
+
+  - id: testpoint_dashboard_filter_language
+    type: TestPoint
+    title: 按语言筛选白盒监视数据
+    feature: 筛选
+    priority: P1
+    source: 运营看板.txt
+    status: draft
+    confidence: 0.8
+
+  - id: risk_dashboard_filter_condition_residue
+    type: Risk
+    title: 筛选条件残留导致结果错误
+    description: 切换、取消或重置筛选条件后，旧条件可能仍参与查询，导致展示结果与筛选条件不一致。
+    severity: medium
+    status: draft
+    confidence: 0.7
+
+proposed_edges:
+  - from: domain_tools
+    relation: contains
+    to: product_dashboard
+  - from: product_dashboard
+    relation: contains
+    to: module_operation_dashboard
+  - from: module_operation_dashboard
+    relation: contains
+    to: module_white_box_monitoring
+  - from: module_white_box_monitoring
+    relation: contains
+    to: feature_white_box_filter
+  - from: feature_white_box_filter
+    relation: contains
+    to: testpoint_dashboard_filter_submitter
+  - from: feature_white_box_filter
+    relation: contains
+    to: testpoint_dashboard_filter_language
+  - from: risk_dashboard_filter_condition_residue
+    relation: related_to
+    to: feature_white_box_filter
+
+proposed_rules:
+  - id: rule_dashboard_filter_result_and_condition_must_match
+    title: 筛选结果必须与筛选条件一致
+    feature: 筛选
+    content: 看板筛选类用例的预期结果必须同时校验列表数据和页面展示的筛选条件，避免出现条件展示与实际查询不一致。
+    source: 运营看板-测试用例.md
+    status: draft
+    confidence: 0.8
+
+proposed_scenarios:
+  - 提交人搜索后点击确定
+  - 语言选择 JAVA 后点击确定
+  - 语言选择 Python 后点击确定
+  - 语言选择 C++ 后点击确定
+  - 提交人与语言组合筛选
+  - 提交人无匹配结果
+  - 提交人输入特殊字符
+  - 提交人输入超长文本
+  - 修改筛选条件后点击取消
+  - 设置筛选条件后点击重置
+  - 筛选条件切换后验证旧条件不残留
+
+questions_before_merge:
+  - 语言筛选是单选还是多选？
+  - 点击重置后是否立即刷新列表，还是需要再点击确定？
+  - 提交人搜索是模糊搜索、精确搜索，还是下拉选择？
+  - 筛选结果为空时，页面标准提示文案是什么？

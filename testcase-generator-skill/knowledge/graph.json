@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "description": "兼容入口文件。正式图谱已按工具/产品拆分到 knowledge/graphs/ 目录。生成用例时请先读取 knowledge/graph-index.yaml，再根据测试点路由到对应图谱文件。",
+  "index_file": "knowledge/graph-index.yaml",
+  "graphs_dir": "knowledge/graphs",
+  "graphs": [
+    {
+      "graph_id": "dashboard",
+      "name": "看板知识图谱",
+      "file": "knowledge/graphs/dashboard.json",
+      "domain": "工具",
+      "product": "看板"
+    },
+    {
+      "graph_id": "ppm",
+      "name": "PPM 知识图谱",
+      "file": "knowledge/graphs/ppm.json",
+      "domain": "工具",
+      "product": "PPM"
+    }
+  ]
+}
